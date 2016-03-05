@@ -28,3 +28,27 @@ let twoSum (nums:int[]) target =
 ```
 
 The time complexity is O(n^2)
+
+Can we make it faster?
+
+I'm not sure, but we know at least it would be O(n) cost as we need to iterate through the array.
+
+So if there is any possible way to optimize the algorithm, it must be something about the inner loop.
+In the inner loop, we iterate through the array and try to find an integer which equals `target-currentInt`.
+
+In other words, we were __looking up__ and specific integer.
+
+That's it! For lookup, we do have some O(1) structs, namely __HashMap__ or __Dictionary__.
+
+If we replace the inner loop with a `Map`, we'll be able to optimize it to O(n).
+
+Here goes the code:
+```fsharp
+let twoSum (nums:int[]) target =
+    let rec search (map:Map<int,int>) (arr:int[]) idx = 
+        if map.ContainsKey(target-arr.[idx]) then (map.Item(target-arr.[idx]),idx)
+        else search (map.Add(arr.[idx],idx)) arr (idx+1)
+    search Map.empty nums 0
+```
+
+

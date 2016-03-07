@@ -96,18 +96,24 @@ let lengthOfLongestSubstring (s:string) =
 Javascript edition beats 97% on leetcode (Non-Hash implemention):
 ```javascript
 var lengthOfLongestSubstring = function(s) {
+    'use strict';
     if(s.length<2){
         return s.length;
     }
-    var start = 0,end = 1;
-    var subLen = 0;
-    var last=-1;
+    
+    let start = 0,end = 1;
+    let subLen = 1;
+    let map = new Map();
+    map.set(s[0],0);
     for(end;end<s.length;end++){
-      last = s.lastIndexOf(s[end],end-1);
-      if(last>=start){
-        start = last+1;
+      let c = s[end];
+      if(map.has(c) && map.get(c)>=start){
+        start = map.get(c)+1;
+      }else{
+        let len = end-start+1;
+        subLen = subLen>len?subLen:len;
       }
-      subLen = Math.max(subLen,end-start+1);
+      map.set(c,end);
     }
     return subLen;
 };

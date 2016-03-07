@@ -92,3 +92,23 @@ let lengthOfLongestSubstring (s:string) =
             else search (map.Add(c,ed)) start (ed+1) m
     search Map.empty 0 1 1
 ```
+
+Javascript edition beats 92% on leetcode:
+```javascript
+var lengthOfLongestSubstring = function(s) {
+    if(s.length<2){
+        return s.length;
+    }
+    var start = 0,end = 1;
+    var subLen = 0;
+    var last=-1;
+    for(end;end<s.length;end++){
+      last = s.lastIndexOf(s[end],end-1);
+      if(last>=start){
+        start = Math.max(last+1,start);
+      }
+      subLen = Math.max(subLen,end-start+1);
+    }
+    return subLen;
+};
+```
